@@ -15,8 +15,9 @@
         <ul>
             <li><a href="investor.html">Investor Relations</a></li>
             <li><a href="#">Add restaurant</a></li>
-            <li><a href="#">Login</a></li>
-            <li><a href="#">Signup</a></li>
+            <li><a href="#" id="login-link">Login</a></li>
+            <li><a href="#" id="signup-link">Signup</a></li>
+            <li><a href="#" id="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
         </ul>
     </header>
 
@@ -48,7 +49,116 @@
                 </div>
             </div>
         </section>
+
+        <!-- Restaurants Section -->
+        <section class="restaurants">
+            <h2>Popular Restaurants</h2>
+            <div class="restaurant-list">
+                <div class="restaurant">
+                    <h3>Pizza Hut</h3>
+                    <p>Italian Cuisine</p>
+                    <div class="menu">
+                        <div class="menu-item">
+                            <span>Margherita Pizza</span>
+                            <span>$12.99</span>
+                            <button class="add-to-cart" data-name="Margherita Pizza" data-price="12.99">Add to Cart</button>
+                        </div>
+                        <div class="menu-item">
+                            <span>Pepperoni Pizza</span>
+                            <span>$14.99</span>
+                            <button class="add-to-cart" data-name="Pepperoni Pizza" data-price="14.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant">
+                    <h3>Burger King</h3>
+                    <p>American Fast Food</p>
+                    <div class="menu">
+                        <div class="menu-item">
+                            <span>Whopper</span>
+                            <span>$8.99</span>
+                            <button class="add-to-cart" data-name="Whopper" data-price="8.99">Add to Cart</button>
+                        </div>
+                        <div class="menu-item">
+                            <span>French Fries</span>
+                            <span>$3.99</span>
+                            <button class="add-to-cart" data-name="French Fries" data-price="3.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant">
+                    <h3>Domino's</h3>
+                    <p>Pizza & Pasta</p>
+                    <div class="menu">
+                        <div class="menu-item">
+                            <span>Cheese Pizza</span>
+                            <span>$10.99</span>
+                            <button class="add-to-cart" data-name="Cheese Pizza" data-price="10.99">Add to Cart</button>
+                        </div>
+                        <div class="menu-item">
+                            <span>Pasta Alfredo</span>
+                            <span>$11.99</span>
+                            <button class="add-to-cart" data-name="Pasta Alfredo" data-price="11.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Signup</h2>
+            <form id="signup-form">
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+                <button type="submit">Signup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <div id="cart-total">Total: $0.00</div>
+            <button id="checkout-btn">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Payment</h2>
+            <form id="payment-form">
+                <input type="text" placeholder="Card Number" required>
+                <input type="text" placeholder="Expiry Date (MM/YY)" required>
+                <input type="text" placeholder="CVV" required>
+                <button type="submit">Pay Now</button>
+            </form>
+            <div id="payment-success" style="display: none;">Payment Successful! Your order is on the way.</div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
